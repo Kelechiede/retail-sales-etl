@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: fct_sales
+    description: One row per order line.
+    columns:
+      - name: order_line_id
+        data_tests: [unique, not_null]
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_store'), field: store_id}}
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_product'), field: product_id}}
+  - name: dim_store
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+  - name: dim_product
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: agg_daily_revenue
+    description: Daily revenue, orders and average order value per store.

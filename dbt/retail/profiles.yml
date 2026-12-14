@@ -1,0 +1,12 @@
+retail:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('WAREHOUSE_HOST', 'localhost') }}"
+      port: 5432
+      user: de
+      password: "{{ env_var('WAREHOUSE_PASSWORD', 'de') }}"
+      dbname: warehouse
+      schema: analytics
+      threads: 4
